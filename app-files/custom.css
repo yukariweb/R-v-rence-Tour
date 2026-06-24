@@ -1,0 +1,195 @@
+/* custom.css - MAP UI add-on (keep exported files untouched) */
+
+/* MAPボタン：指で押しやすい丸ボタン */
+#mapBtn {
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+  z-index: 999;
+  width: 56px;
+  height: 56px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(0,0,0,0.72);
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+  -webkit-tap-highlight-color: transparent;
+}
+#mapBtn:active { transform: scale(0.98); }
+
+/* モーダル背景 */
+#mapModal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.62);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+}
+
+/* マップカード */
+#mapCard{
+  position: relative;
+  background: #fff;
+  border-radius: 18px;         /* 少し大きめにして上品に */
+  box-shadow: 0 14px 44px rgba(0,0,0,0.35);
+  padding: 12px;
+  max-width: 92vw;
+  max-height: 86vh;
+
+  overflow: hidden;            /* ★これが超重要：角丸からはみ出す物を切る */
+}
+
+
+/* マップ画像 */
+#floorMapImg{
+  display: block;
+  width: min(92vw, 560px);
+  height: min(82vh, 760px);
+  object-fit: contain;
+
+  border-radius: 14px;         /* mapCard(18)より少し小さく */
+  background: #fff;
+}
+
+
+
+/* 閉じるボタン */
+#mapCloseBtn{
+  position: absolute;
+  top: 12px;                   /* 少し内側へ */
+  right: 12px;                 /* 少し内側へ */
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(0,0,0,0.70);
+  color: #fff;
+  font-size: 22px;
+  line-height: 40px;
+  cursor: pointer;
+
+}
+
+#mapCloseBtn:active { transform: scale(0.98); }
+
+/* ちょい補助：画面が狭い端末は余白を小さく */
+@media (max-width: 420px) {
+  #mapModal { padding: 10px; }
+  #mapCard  { padding: 10px; }
+  #mapBtn   { width: 52px; height: 52px; }
+}
+
+#mapBtn{
+  right: calc(12px + env(safe-area-inset-right));
+  bottom: calc(12px + env(safe-area-inset-bottom));
+}
+
+#mapModal{
+  padding: calc(16px + env(safe-area-inset-top))
+           calc(16px + env(safe-area-inset-right))
+           calc(16px + env(safe-area-inset-bottom))
+           calc(16px + env(safe-area-inset-left));
+}
+
+/* =========================================================
+   sceneList: thumbnail cards (override)
+   ここから下だけ見ればOK、上のMarzipanoデフォは触らない
+   ========================================================= */
+
+/* PC時のsceneList幅（mobileクラス時はデフォ挙動を優先） */
+body:not(.mobile) #sceneList {
+  width: 280px;         /* 260〜320で好み */
+}
+
+/* 背景と余白（デフォの背景を活かす） */
+#sceneList .scenes {
+  margin: 0;
+  padding: 10px;
+  list-style: none;
+}
+
+/* カード一覧：まずは安定の1列（2列にしたいなら下に書いたオプション） */
+#sceneList .scenes {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+/* ul直下のli */
+#sceneList .scenes > li {
+  margin: 0;
+  padding: 0;
+}
+
+/* デフォの .scene {height:30px} を無効化してカード高さに任せる */
+#sceneList .scene,
+.mobile #sceneList .scene {
+  height: auto !important;
+}
+
+/* クリック領域をカード全体に */
+#sceneList .scenes > li > a.scene {
+  display: block;
+  width: 100%;
+}
+
+/* カード本体 */
+#sceneList .sceneCard {
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(8px);
+}
+
+/* サムネ */
+#sceneList .sceneThumb {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+}
+
+/* 文字 */
+#sceneList .sceneMeta { padding: 10px; }
+#sceneList .sceneTitle { font-size: 14px; font-weight: 700; line-height: 1.2; }
+#sceneList .sceneSub { font-size: 11px; opacity: 0.8; margin-top: 4px; }
+
+/* 現在地ハイライト（a.sceneにcurrentを付ける想定） */
+#sceneList a.scene.current .sceneCard {
+  outline: 2px solid rgba(255, 255, 255, 0.9);
+}
+
+/* --- オプション：PC時だけ2列にしたいならこれを有効化 ---
+body:not(.mobile) #sceneList .scenes {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+*/
+
+#sceneList:not(.enabled) .sceneCard {
+  opacity: 0.35;
+  filter: saturate(0.8);
+}
+
+:root {
+  --ui-bar-bg: rgba(30, 30, 34, 0.65);
+}
+
+/* 上部バー */
+#titleBar {
+  background: var(--ui-bar-bg);
+  backdrop-filter: blur(6px);
+}
+
+/* 左のシーン一覧 */
+#sceneList {
+  background: rgba(30, 30, 34, 0.55); /* 少し薄め */
+}
+

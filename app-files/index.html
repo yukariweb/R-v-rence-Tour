@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Project Title</title>
+<meta charset="utf-8">
+<meta name="viewport" content="target-densitydpi=device-dpi, width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, minimal-ui" />
+<style> @-ms-viewport { width: device-width; } </style>
+<link rel="stylesheet" href="vendor/reset.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="custom.css">
+<!-- custom.CSSは一番下に入れる👆 -->
+</head>
+<body class="multiple-scenes view-control-buttons">
+
+<div id="pano"></div>
+
+<div id="sceneList">
+  <ul class="scenes">
+    
+   <li>
+      <a href="javascript:void(0)" class="scene" data-id="0-001--">
+        <div class="sceneCard">
+          <img class="sceneThumb" src="thumbs/0-001--.jpg" alt="001-外観 ">
+          <div class="sceneMeta">
+            <div class="sceneTitle">001-外観 </div>
+            <div class="sceneSub">タップで移動</div>
+          </div>
+        </div>
+      </a>
+    </li>
+    
+   <li>
+      <a href="javascript:void(0)" class="scene" data-id="1-002-">
+        <div class="sceneCard">
+          <img class="sceneThumb" src="thumbs/1-002-.jpg" alt="002-エントランス">
+          <div class="sceneMeta">
+            <div class="sceneTitle">002-エントランス </div>
+            <div class="sceneSub">タップで移動</div>
+          </div>
+        </div>
+      </a>
+    </li>
+    
+   <li>
+      <a href="javascript:void(0)" class="scene" data-id="2-003-a">
+        <div class="sceneCard">
+          <img class="sceneThumb" src="thumbs/2-003-a.jpg" alt="003-ワークルームｰA入口">
+          <div class="sceneMeta">
+            <div class="sceneTitle">003-ワークルームｰA入口</div>
+            <div class="sceneSub">タップで移動</div>
+          </div>
+        </div>
+      </a>
+    </li>
+    
+   <li>
+      <a href="javascript:void(0)" class="scene" data-id="3-004-">
+        <div class="sceneCard">
+          <img class="sceneThumb" src="thumbs/3-004-.jpg" alt="004-キッチン">
+          <div class="sceneMeta">
+            <div class="sceneTitle">004-キッチン</div>
+            <div class="sceneSub">タップで移動</div>
+          </div>
+        </div>
+      </a>
+    </li>
+    
+   <li>
+      <a href="javascript:void(0)" class="scene" data-id="4-005-">
+        <div class="sceneCard">
+          <img class="sceneThumb" src="thumbs/4-005-.jpg" alt="005-トイレ">
+          <div class="sceneMeta">
+            <div class="sceneTitle">005-トイレ</div>
+            <div class="sceneSub">タップで移動</div>
+          </div>
+        </div>
+      </a>
+    </li>
+    
+   <li>
+      <a href="javascript:void(0)" class="scene" data-id="5-006-">
+        <div class="sceneCard">
+          <img class="sceneThumb" src="thumbs/5-006-.jpg" alt="006-バスルーム">
+          <div class="sceneMeta">
+            <div class="sceneTitle">006-バスルーム</div>
+            <div class="sceneSub">タップで移動</div>
+          </div>
+        </div>
+      </a>
+    </li>
+    
+   <li>
+      <a href="javascript:void(0)" class="scene" data-id="6-007--a">
+        <div class="sceneCard">
+          <img class="sceneThumb" src="thumbs/6-007--a.jpg" alt="007-ワークルーム-A">
+          <div class="sceneMeta">
+            <div class="sceneTitle">007-ワークルーム-A</div>
+            <div class="sceneSub">タップで移動</div>
+          </div>
+        </div>
+      </a>
+    </li>
+    
+   <li>
+      <a href="javascript:void(0)" class="scene" data-id="7-008--b">
+        <div class="sceneCard">
+          <img class="sceneThumb" src="thumbs/7-008--b.jpg" alt="008-ワークルーム-B">
+          <div class="sceneMeta">
+            <div class="sceneTitle">008-ワークルーム-B</div>
+            <div class="sceneSub">タップで移動</div>
+          </div>
+        </div>
+      </a>
+    </li>
+    
+   <li>
+      <a href="javascript:void(0)" class="scene" data-id="8-009-">
+        <div class="sceneCard">
+          <img class="sceneThumb" src="thumbs/8-009-.jpg" alt="009-階段">
+          <div class="sceneMeta">
+            <div class="sceneTitle">009-階段</div>
+            <div class="sceneSub">タップで移動</div>
+          </div>
+        </div>
+      </a>
+    </li>
+    
+   <li>
+      <a href="javascript:void(0)" class="scene" data-id="9-010-c">
+        <div class="sceneCard">
+          <img class="sceneThumb" src="thumbs/9-010-c.jpg" alt="010-ワークルーム－C入口">
+          <div class="sceneMeta">
+            <div class="sceneTitle">010-ワークルーム－C入口</div>
+            <div class="sceneSub">タップで移動</div>
+          </div>
+        </div>
+      </a>
+    </li>
+    
+   <li>
+      <a href="javascript:void(0)" class="scene" data-id="10-011--c">
+        <div class="sceneCard">
+          <img class="sceneThumb" src="thumbs/10-011--c.jpg" alt="011-ワークルーム-C">
+          <div class="sceneMeta">
+            <div class="sceneTitle">011-ワークルーム-C</div>
+            <div class="sceneSub">タップで移動</div>
+          </div>
+        </div>
+      </a>
+    </li>
+    
+   <li>
+      <a href="javascript:void(0)" class="scene" data-id="11-012--d">
+        <div class="sceneCard">
+          <img class="sceneThumb" src="thumbs/11-012--d.jpg" alt="012-ワークルーム-D">
+          <div class="sceneMeta">
+            <div class="sceneTitle">012-ワークルーム-D</div>
+            <div class="sceneSub">タップで移動</div>
+          </div>
+        </div>
+      </a>
+    </li>
+    
+  </ul>
+</div>
+
+<div id="titleBar">
+  <h1 class="sceneName"></h1>
+</div>
+
+<a href="javascript:void(0)" id="autorotateToggle">
+  <img class="icon off" src="img/play.png">
+  <img class="icon on" src="img/pause.png">
+</a>
+
+<a href="javascript:void(0)" id="fullscreenToggle">
+  <img class="icon off" src="img/fullscreen.png">
+  <img class="icon on" src="img/windowed.png">
+</a>
+
+<a href="javascript:void(0)" id="sceneListToggle">
+  <img class="icon off" src="img/expand.png">
+  <img class="icon on" src="img/collapse.png">
+</a>
+
+<a href="javascript:void(0)" id="viewUp" class="viewControlButton viewControlButton-1">
+  <img class="icon" src="img/up.png">
+</a>
+<a href="javascript:void(0)" id="viewDown" class="viewControlButton viewControlButton-2">
+  <img class="icon" src="img/down.png">
+</a>
+<a href="javascript:void(0)" id="viewLeft" class="viewControlButton viewControlButton-3">
+  <img class="icon" src="img/left.png">
+</a>
+<a href="javascript:void(0)" id="viewRight" class="viewControlButton viewControlButton-4">
+  <img class="icon" src="img/right.png">
+</a>
+<a href="javascript:void(0)" id="viewIn" class="viewControlButton viewControlButton-5">
+  <img class="icon" src="img/plus.png">
+</a>
+<a href="javascript:void(0)" id="viewOut" class="viewControlButton viewControlButton-6">
+  <img class="icon" src="img/minus.png">
+</a>
+
+<script src="vendor/screenfull.min.js" ></script>
+<script src="vendor/bowser.min.js" ></script>
+<script src="vendor/marzipano.js" ></script>
+
+<script src="data.js"></script>
+<script src="index.js"></script>
+<script src="custom.js"></script>
+<!-- custom.jsは一番下に入れる👆 -->
+
+</body>
+</html>
